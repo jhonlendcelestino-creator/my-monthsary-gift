@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Monthsary Mahal</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+      :root {
+        --bg1: #ffd7e6;
+        --bg2: #fff1f7;
+        --ink: #4d1230;
+        --text: #5c2940;
+        --accent: #c2144a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", Arial, sans-serif;
+      }
+
+      body {
+        background:
+          radial-gradient(900px 520px at 50% 20%, #fff, transparent 60%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        height: 100vh;
+        overflow: auto;
+        color: var(--text);
+      }
+
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        overflow-y: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 24px;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      h1 {
+        color: var(--ink);
+        font-size: 46px;
+        text-align: center;
+        margin-bottom: 10px;
+        letter-spacing: 0.4px;
+        text-shadow: 0 10px 24px rgba(255, 255, 255, 0.75);
+      }
+
+      .sub {
+        font-size: 16px;
+        text-align: center;
+        max-width: 680px;
+        margin-bottom: 26px;
+        color: rgba(92, 41, 64, 0.9);
+      }
+
+      button {
+        padding: 14px 26px;
+        border: none;
+        border-radius: 999px;
+        background: var(--accent);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+        font-weight: 700;
+        box-shadow: 0 14px 34px rgba(194, 20, 74, 0.18);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 44px rgba(194, 20, 74, 0.22);
+      }
+      button:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--accent);
+        box-shadow: 0 14px 34px rgba(77, 18, 48, 0.1);
+      }
+      .btn-secondary:hover {
+        box-shadow: 0 18px 44px rgba(77, 18, 48, 0.14);
+      }
+
+      #secondPage {
+        display: none;
+      }
+      #secondPage.show {
+        display: flex;
+        animation: fadeUp 0.45s ease both;
+      }
+
+      #questionPage {
+        display: none;
+      }
+      #questionPage.show {
+        display: flex;
+        animation: fadeUp 0.45s ease both;
+      }
+
+      #letterPage {
+        display: none;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 40px;
+      }
+      #letterPage.show {
+        display: flex;
+        animation: fadeUp 0.45s ease both;
+      }
+
+      .choice-wrap {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 8px;
+      }
+      .choice-btn {
+        --scale: 1;
+        transform: scale(var(--scale));
+        transform-origin: center;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.25s ease,
+          opacity 0.22s ease;
+      }
+      .choice-btn:hover {
+        transform: scale(var(--scale)) translateY(-2px);
+      }
+      .choice-btn:active {
+        transform: scale(var(--scale)) translateY(0);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .gift-container {
+        display: flex;
+        gap: 34px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        margin-top: 10px;
+      }
+
+      .continue-wrap {
+        margin-top: 22px;
+      }
+
+      .paper {
+        width: min(760px, 92vw);
+        background: white;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14);
+        position: relative;
+      }
+
+      .paper::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 14px;
+        border: 2px dashed rgba(194, 20, 74, 0.2);
+        pointer-events: none;
+      }
+
+      .letter-text {
+        margin-top: 8px;
+        white-space: pre-wrap;
+        line-height: 1.65;
+        color: rgba(92, 41, 64, 0.95);
+        font-size: 15px;
+      }
+
+      .type-cursor {
+        display: inline;
+        color: rgba(194, 20, 74, 0.85);
+        font-weight: 700;
+        animation: blink 0.8s step-end infinite;
+      }
+
+      .letter-gif {
+        width: 240px;
+        max-width: 85vw;
+        border-radius: 16px;
+        margin-bottom: 16px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* Realistic gift box */
+      .gift {
+        width: 170px;
+        height: 170px;
+        position: relative;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 0.25s ease,
+          filter 0.25s ease;
+
+        /* Icon palette (yellow box + red ribbon/bow) */
+        --box1: #ffd86a;
+        --box2: #ffc74a;
+        --lid1: #ffe07a;
+        --lid2: #ffcb55;
+        --ribbon1: #d61725;
+        --ribbon2: #b90f1a;
+      }
+
+      .gift:focus {
+        outline: none;
+      }
+      .gift:focus-visible {
+        filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+        box-shadow: none;
+      }
+
+      .gift .base {
+        position: absolute;
+        inset: 18px 0 0 0;
+        border-radius: 16px;
+        background: linear-gradient(180deg, var(--box1), var(--box2));
+        box-shadow: 0 18px 44px rgba(77, 18, 48, 0.12);
+        overflow: hidden;
+      }
+
+      .gift .base::after {
+        content: "";
+        position: absolute;
+        inset: 10px 12px auto 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        filter: blur(0.2px);
+      }
+
+      .gift .lid {
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        top: 0;
+        height: 62px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, var(--lid1), var(--lid2));
+        box-shadow: 0 14px 26px rgba(77, 18, 48, 0.18);
+        transform-origin: center bottom;
+        transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+        z-index: 3;
+      }
+
+      .gift .lid::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 18px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .gift .lid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.06);
+        pointer-events: none;
+      }
+
+      .gift .ribbon-v {
+        position: absolute;
+        left: 50%;
+        top: 26px;
+        transform: translateX(-50%);
+        width: 18px;
+        height: calc(100% - 26px);
+        background: linear-gradient(180deg, var(--ribbon1), var(--ribbon2));
+        border-radius: 10px;
+        z-index: 2;
+        opacity: 0.95;
+      }
+
+      .gift .ribbon-h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 58%;
+        height: 18px;
+        background: linear-gradient(90deg, var(--ribbon1), var(--ribbon2));
+        border-radius: 10px;
+        z-index: 2;
+        opacity: 0.95;
+      }
+
+      .gift .bow {
+        position: absolute;
+        left: 50%;
+        top: -10px;
+        transform: translateX(-50%);
+        width: 52px;
+        height: 22px;
+        z-index: 4;
+      }
+
+      .gift .bow::before,
+      .gift .bow::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 24px;
+        height: 20px;
+        background: linear-gradient(180deg, #ff3a48, #b80f1a);
+        border: 2px solid rgba(110, 5, 10, 0.18);
+        border-radius: 16px 16px 12px 12px;
+      }
+      .gift .bow::before {
+        left: 0;
+        transform: rotate(-18deg);
+      }
+      .gift .bow::after {
+        right: 0;
+        transform: rotate(18deg);
+      }
+      .gift .knot {
+        position: absolute;
+        left: 50%;
+        top: 7px;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 12px;
+        background: linear-gradient(180deg, #ff3a48, #b80f1a);
+        border: 2px solid rgba(110, 5, 10, 0.18);
+        border-radius: 50%;
+      }
+
+      /* Hover (no animation override => never disappears) */
+      .gift:hover {
+        transform: translateY(-10px) scale(1.03);
+        filter: drop-shadow(0 18px 26px rgba(194, 20, 74, 0.1));
+      }
+      .gift:active {
+        transform: translateY(-6px) scale(1.01);
+      }
+
+      /* Open state */
+      .gift.open .lid {
+        transform: translateY(-34px) rotateX(-82deg) scale(0.98);
+      }
+
+      /* Confetti */
+      .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        pointer-events: none;
+      }
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkle 0.6s ease-out forwards;
+      }
+      @keyframes sparkle {
+        0% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        55% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.2);
+        }
+      }
+
+      /* Modal overlay */
+      .popup {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(3px);
+        padding: 18px;
+        z-index: 50;
+      }
+
+      .popup.show {
+        display: flex;
+        animation: fadeIn 0.25s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .popup-inner {
+        background: white;
+        border-radius: 16px;
+        width: min(420px, 92vw);
+        padding: 18px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+        text-align: left;
+        animation: popModal 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+      }
+      @keyframes popModal {
+        from {
+          transform: translateY(12px) scale(0.98);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .popup-inner h2 {
+        color: var(--accent);
+        font-size: 20px;
+        margin-top: 10px;
+      }
+      .popup-inner p {
+        margin-top: 8px;
+        color: rgba(92, 41, 64, 0.92);
+      }
+      .popup-inner img {
+        width: 100%;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .close-btn {
+        margin-top: 14px;
+      }
+
+      /* Floating hearts */
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .heart {
+        position: absolute;
+        font-size: 22px;
+        opacity: 0.12;
+        animation: floatUp 6s linear infinite;
+      }
+      .heart:nth-child(1) {
+        left: 8%;
+        bottom: -30px;
+        animation-delay: 0s;
+      }
+      .heart:nth-child(2) {
+        left: 34%;
+        bottom: -30px;
+        animation-delay: 1.2s;
+      }
+      .heart:nth-child(3) {
+        left: 66%;
+        bottom: -30px;
+        animation-delay: 0.6s;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(0.9);
+          opacity: 0.08;
+        }
+        50% {
+          opacity: 0.18;
+        }
+        100% {
+          transform: translateY(-460px) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- First Page -->
+    <div class="page" id="firstPage">
+      <h1>Happy Monthsary Mahal ❤️</h1>
+      <div class="sub">
+        I prepared something cute for you. Ready to open a surprise?
+      </div>
+      <button onclick="startGift()">Get Started</button>
+    </div>
+
+    <!-- Letter Page -->
+    <div class="page" id="letterPage">
+      <h1>For You, Mahal 💌</h1>
+      <div class="sub">A little letter just for you.</div>
+
+      <img
+        src="img/Art Studying GIF by Pudgy Penguins.gif"
+        alt="Cute studying gif"
+        class="letter-gif"
+      />
+      <div class="paper" role="document" aria-label="Letter">
+        <div class="letter-text">
+          <span id="letterText"></span
+          ><span class="type-cursor" id="typeCursor" aria-hidden="true">|</span>
+        </div>
+      </div>
+      <div style="margin-top: 10px">
+        <button class="btn-secondary" onclick="backToSecond()">← Back</button>
+      </div>
+    </div>
+
+    <!-- Love Question Page -->
+    <div class="page" id="questionPage">
+      <h1>Do you love me? 💕</h1>
+      <div class="sub">Choose “Yes” or “No”.</div>
+      <div class="choice-wrap">
+        <button id="yesBtn" class="choice-btn" onclick="loveYes()">Yes</button>
+        <button id="noBtn" class="choice-btn btn-secondary" onclick="loveNo()">
+          No
+        </button>
+      </div>
+      <div style="margin-top: 18px">
+        <button class="btn-secondary" onclick="backToFirst()">← Back</button>
+      </div>
+    </div>
+
+    <!-- Second Page -->
+    <div class="page" id="secondPage">
+      <h1>Choose Your Gift 🎁</h1>
+      <div class="sub">
+        Tap a box to open — each one holds a surprise just for you
+      </div>
+
+      <div class="gift-container" id="giftGrid">
+        <div
+          class="gift"
+          role="button"
+          tabindex="0"
+          aria-label="Open gift 1"
+          data-gift="picture"
+        >
+          <div class="lid"></div>
+          <div class="bow"><span class="knot"></span></div>
+          <div class="base"></div>
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+
+        <div
+          class="gift"
+          role="button"
+          tabindex="0"
+          aria-label="Open gift 2"
+          data-gift="flower"
+        >
+          <div class="lid"></div>
+          <div class="bow"><span class="knot"></span></div>
+          <div class="base"></div>
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+
+        <div
+          class="gift"
+          role="button"
+          tabindex="0"
+          aria-label="Open gift 3"
+          data-gift="chocolate"
+        >
+          <div class="lid"></div>
+          <div class="bow"><span class="knot"></span></div>
+          <div class="base"></div>
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+      </div>
+
+      <div class="continue-wrap">
+        <button id="continueBtn" onclick="continueNext()">Continue -></button>
+      </div>
+      <div style="margin-top: 18px">
+        <button class="btn-secondary" onclick="backToQuestion()">← Back</button>
+      </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+      <div class="popup-inner">
+        <div id="popupContent"></div>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+      </div>
+    </div>
+
+    <div class="hearts" aria-hidden="true">
+      <div class="heart">💖</div>
+      <div class="heart">💕</div>
+      <div class="heart">💗</div>
+    </div>
+
+    <script>
+      function startGift() {
+        document.getElementById("firstPage").style.display = "none";
+        resetLoveQuestion();
+        document.getElementById("questionPage").classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      let noCount = 0;
+
+      function resetLoveQuestion() {
+        noCount = 0;
+        if (yesBtn) yesBtn.style.setProperty("--scale", "1");
+        if (noBtn) {
+          noBtn.style.setProperty("--scale", "1");
+          noBtn.style.opacity = "1";
+          noBtn.style.display = "";
+        }
+      }
+
+      function loveNo() {
+        noCount += 1;
+
+        const yesScale = Math.min(2.2, 1 + noCount * 0.18);
+        const noScale = Math.max(0, 1 - noCount * 0.18);
+
+        yesBtn.style.setProperty("--scale", String(yesScale));
+        noBtn.style.setProperty("--scale", String(Math.max(0.05, noScale)));
+        noBtn.style.opacity = String(Math.max(0, noScale));
+
+        if (noScale <= 0.08) {
+          noBtn.style.display = "none";
+        }
+      }
+
+      function loveYes() {
+        document.getElementById("questionPage").classList.remove("show");
+        const second = document.getElementById("secondPage");
+        second.classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function continueNext() {
+        if (popup.classList.contains("show")) closePopup();
+
+        document.getElementById("secondPage").classList.remove("show");
+        document.getElementById("letterPage").classList.add("show");
+        startLetterTyping();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const LETTER_TEXT =
+        "Hi mahal happy 20th monthsary satin iloveyouuu po. Sorry sa mga pag aaway natin netong nakaraan sorry dn sa mga nasabi ko, mahal na mahal kita lagi mong tatandaan yan napaka swerte ko na ikaw ung naging girlfriend ko. Akalain mo un tatagal tayo ng ganto AHHAHA partida Ldr pa yan AHHAHA. Sana mahal d mag babago ung pag mamahal mo sakin, tandaan mo na mahal na mahal kita kahit anong mangyare kahit madalas tayo nag aaway o may tampuhan pero mahal d mawawala ung pag mamahal ko sayo, sorry den kasi eto lang ung kaya kong gawin para sayo. iloveyouuu ulit and happy monthsary saten muah.";
+      let letterTimer = null;
+
+      function startLetterTyping() {
+        const el = document.getElementById("letterText");
+        const cursor = document.getElementById("typeCursor");
+        if (!el) return;
+
+        if (letterTimer) {
+          clearInterval(letterTimer);
+          letterTimer = null;
+        }
+        el.textContent = "";
+        if (cursor) cursor.style.display = "inline-block";
+
+        const reduceMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          el.textContent = LETTER_TEXT;
+          if (cursor) cursor.style.display = "none";
+          return;
+        }
+
+        let i = 0;
+        const speedMs = 60;
+        letterTimer = setInterval(() => {
+          i += 1;
+          el.textContent = LETTER_TEXT.slice(0, i);
+          if (i >= LETTER_TEXT.length) {
+            clearInterval(letterTimer);
+            letterTimer = null;
+            if (cursor) cursor.style.display = "none";
+          }
+        }, speedMs);
+      }
+
+      const popup = document.getElementById("popup");
+      const popupContent = document.getElementById("popupContent");
+      const gifts = Array.from(document.querySelectorAll(".gift"));
+      let openTimer = null;
+
+      function showPopup(html) {
+        popupContent.innerHTML = html;
+        popup.classList.add("show");
+        document.body.classList.add("modal-open");
+        // keep background clean while modal is open
+        gifts.forEach((g) => g.classList.remove("open"));
+      }
+
+      function closePopup() {
+        popup.classList.remove("show");
+        document.body.classList.remove("modal-open");
+        gifts.forEach((g) => g.classList.remove("open"));
+        if (openTimer) {
+          clearTimeout(openTimer);
+          openTimer = null;
+        }
+      }
+
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+      });
+
+      function spawnConfetti(container) {
+        const pinks = [
+          "#ff86ab",
+          "#ff5a8a",
+          "#ff3f73",
+          "#ff9bb5",
+          "#ffb3cc",
+          "#ff6b95",
+          "#ff2f68",
+        ];
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti";
+          const size = 5 + Math.random() * 7;
+          el.style.width = size + "px";
+          el.style.height = size * 0.7 + "px";
+          el.style.background = pinks[Math.floor(Math.random() * pinks.length)];
+          el.style.left = 50 + (Math.random() - 0.5) * 60 + "%";
+          el.style.top = 45 + (Math.random() - 0.5) * 25 + "%";
+          container.appendChild(el);
+
+          const dx = (Math.random() - 0.5) * 320;
+          const dy = -140 - Math.random() * 180;
+          const rot = (Math.random() - 0.5) * 900;
+          el.animate(
+            [
+              { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
+              {
+                transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(.4)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: 800 + Math.random() * 400,
+              easing: "cubic-bezier(.15,.85,.25,1)",
+            },
+          ).onfinish = () => el.remove();
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const s = document.createElement("div");
+          s.className = "sparkle";
+          s.style.left = 50 + (Math.random() - 0.5) * 40 + "%";
+          s.style.top = 20 + Math.random() * 30 + "%";
+          container.appendChild(s);
+          setTimeout(() => s.remove(), 650);
+        }
+      }
+
+      function openGift(type, giftEl) {
+        gifts.forEach((g) => {
+          if (g !== giftEl) g.classList.remove("open");
+        });
+        giftEl.classList.add("open");
+        spawnConfetti(giftEl);
+
+        let html = "";
+        if (type === "picture") {
+          html = `
+                <img src="img/Messenger_creation_0AF4D7BA-1F5B-4A75-9CBC-2D761BCC8D33.webp" alt="Beautiful photo">
+                <h2>You're the most beautiful girl I've ever seen</h2>
+            `;
+        } else if (type === "flower") {
+          html = `
+                <img src="img/download.jpg" alt="Flower">
+                <h2>You're like this flower simple but stunning</h2>
+            `;
+        } else if (type === "chocolate") {
+          html = `
+                <img src="img/download (1).jpg" alt="Chocolate">
+                <h2>This chocolate is as sweet as you are</h2>
+            `;
+        }
+
+        if (openTimer) clearTimeout(openTimer);
+        openTimer = setTimeout(() => showPopup(html), 520);
+      }
+
+      gifts.forEach((giftEl) => {
+        giftEl.addEventListener("click", () =>
+          openGift(giftEl.dataset.gift, giftEl),
+        );
+        giftEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openGift(giftEl.dataset.gift, giftEl);
+          }
+        });
+      });
+      function backToFirst(){
+    document.getElementById('questionPage').classList.remove('show');
+    document.getElementById('firstPage').style.display = 'flex';
+}
+
+function backToQuestion(){
+    document.getElementById('secondPage').classList.remove('show');
+    document.getElementById('questionPage').classList.add('show');
+}
+
+function backToSecond(){
+    document.getElementById('letterPage').classList.remove('show');
+    document.getElementById('secondPage').classList.add('show');
+
+    // stop typing effect if going back
+    if(letterTimer){
+        clearInterval(letterTimer);
+        letterTimer = null;
+    }
+
+    document.getElementById('letterText').textContent = '';
+    document.getElementById('typeCursor').style.display = 'inline-block';
+}
+    </script>
+  </body>
+</html>
